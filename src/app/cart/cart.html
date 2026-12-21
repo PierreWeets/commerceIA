@@ -1,0 +1,51 @@
+<section class="cart-page">
+  <div class="title-row">
+    <div><p class="eyebrow">Votre selection</p><h1>Panier</h1></div>
+  </div>
+
+  @if (store.cart().length) {
+    <div class="cart-layout">
+      <div class="cart-list">
+        @for (item of store.cart(); track item.product.id) {
+          <article class="cart-item">
+            <img [src]="item.product.image" [alt]="item.product.name" />
+            <div class="item-info">
+              <h2>{{ item.product.name }}</h2>
+              <p>{{ item.product.price | number:'1.2-2' }} € l'unite</p>
+            </div>
+            <div class="quantity">
+              <button (click)="store.setQuantity(item.product.id, item.quantity - 1)" aria-label="Diminuer">−</button>
+              <strong>{{ item.quantity }}</strong>
+              <button (click)="store.setQuantity(item.product.id, item.quantity + 1)" aria-label="Augmenter">+</button>
+            </div>
+            <div class="line-total">
+              <span>Total</span>
+              <strong>{{ item.product.price * item.quantity | number:'1.2-2' }} €</strong>
+            </div>
+            <button class="remove" (click)="store.removeFromCart(item.product.id)" aria-label="Supprimer">x</button>
+          </article>
+        }
+      </div>
+      <aside class="summary">
+        <h2>Recapitulatif</h2>
+        <div><span>Total produits</span><strong>{{ store.cartTotal() | number:'1.2-2' }} €</strong></div>
+        @if (store.stockError(); as error) {
+          <p class="purchase-error" role="alert">{{ error }}</p>
+        }
+        @if (store.purchaseError(); as error) {
+          <p class="purchase-error" role="alert">{{ error }}</p>
+        }
+        <button class="confirm" (click)="store.confirmPurchase()"
+          [disabled]="store.purchaseInProgress() || store.stockError() !== null">
+          {{ store.purchaseInProgress() ? 'Confirmation...' : "Confirmer l'achat" }}
+        </button>
+        <button class="cancel" (click)="store.cancelPurchase()">Annuler l'achat</button>
+      </aside>
+    </div>
+  } @else {
+    <div class="empty">
+      <p>Votre panier est vide.</p>
+      <a routerLink="/index">Decouvrir les jeux</a>
+    </div>
+  }
+</section>

@@ -1,0 +1,51 @@
+<section class="catalog-page">
+  <div class="title-row">
+    <div>
+      <p class="eyebrow">Notre selection</p>
+      <h1>Jeux de societe</h1>
+    </div>
+    <div class="sort-controls" aria-label="Trier les produits">
+      <span>Trier par</span>
+      <button [class.active]="sort() === 'name'" (click)="setSort('name')">Nom</button>
+      <button [class.active]="sort() === 'price'" (click)="setSort('price')">Prix</button>
+      <button [class.active]="sort() === 'stock'" (click)="setSort('stock')">Stock</button>
+    </div>
+  </div>
+
+  <div class="product-grid">
+    @for (product of products(); track product.id) {
+      <article class="product-card">
+        <div class="image-wrap">
+          <img [src]="product.image" [alt]="product.name" />
+          @if (product.stock === 0) {
+            <span class="badge exhausted">Épuisé</span>
+          } @else if (product.stock >= 1 && product.stock <= 4) {
+            <span class="badge">Dernières pièces</span>
+          }
+        </div>
+        <div class="card-body">
+          <h2>{{ product.name }}</h2>
+          <p class="price">{{ product.price | number:'1.2-2' }} €</p>
+          @if (product.stock < 5) {
+            <p class="stock-count">Stock : {{ product.stock }}</p>
+          }
+          <a class="details-button" [routerLink]="['/details', product.id]">Voir les details</a>
+        </div>
+      </article>
+    } @empty {
+      <p>Aucun produit accessible pour le moment.</p>
+    }
+  </div>
+
+  <div class="reset-accessibility">
+    @if (store.resetAccessibilityError(); as error) {
+      <p role="alert">{{ error }}</p>
+    }
+    <button
+      type="button"
+      (click)="store.resetAllAccessibility()"
+      [disabled]="store.resetAccessibilityInProgress()">
+      {{ store.resetAccessibilityInProgress() ? 'Rétablissement...' : 'Rendre tous les produits accessibles' }}
+    </button>
+  </div>
+</section>

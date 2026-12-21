@@ -1,0 +1,36 @@
+<section class="details-page">
+  @if (product(); as product) {
+    <a routerLink="/index" class="back">← Retour au catalogue</a>
+    <article class="detail-card">
+      <div class="detail-image"><img [src]="product.image" [alt]="product.name" /></div>
+      <div class="detail-content">
+        <p class="eyebrow">Produit {{ product.id }}</p>
+        <h1>{{ product.name }}</h1>
+        <p class="description">{{ product.description }}</p>
+        <dl>
+          <div><dt>Prix</dt><dd>{{ product.price }} €</dd></div>
+          <div><dt>En stock</dt><dd>{{ product.stock }}</dd></div>
+          <div><dt>Statut</dt><dd>{{ product.accessible ? 'Accessible' : 'Inaccessible' }}</dd></div>
+        </dl>
+        <div class="actions">
+          <button class="primary" (click)="toggleCart()"
+            [disabled]="!product.accessible || product.stock <= 0 || store.accessibilityUpdateInProgress()">
+            {{ inCart() ? 'Deselectionner' : 'Selectionner' }}
+          </button>
+          <button class="secondary" (click)="store.toggleAccessibility(product)"
+            [disabled]="store.accessibilityUpdateInProgress()">
+            Rendre {{ product.accessible ? 'inaccessible' : 'accessible' }}
+          </button>
+        </div>
+        @if (store.accessibilityError(); as error) {
+          <p class="action-error" role="alert">{{ error }}</p>
+        }
+        @if (store.cartError(); as error) {
+          <p class="action-error" role="alert">{{ error }}</p>
+        }
+      </div>
+    </article>
+  } @else {
+    <p>Produit introuvable.</p>
+  }
+</section>

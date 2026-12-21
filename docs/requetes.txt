@@ -1,0 +1,106 @@
+code une application en angular v22, pour afficher l'ensemble des produits, un produit avec ses détails, le panier des produits commandés.
+
+les produits ont pour détails:
+ - id du produit : numerique
+ - nom du produits : string
+ - url de l'image du produit : string
+ - prix du produit : numerique
+ - description du produits  : string
+ - quantité en stock : numerique
+ - accessible : booléen
+
+les produits sont au nombre de 10. Ils concernent des jeux de société pour adolescents.
+
+l'application affiche :
+ - un header
+ 		- avec un titre 'la Caverne aux Jeux' et un logo representant une caverne pleine de jeux.
+		- Une barre de navigation comprenant:
+				- lien vers la page index
+				- lien vers la page détails
+				- lien vers la page panier
+				- lien vers la page historique
+ - une zone centrale d'affichage des pages
+ - un footer : affichant les cordonnées de contact : numero de telephone mobile, adresse email, adresse du magasin, heures d'ouverture ( mardi au samedi)
+
+page index :
+ - affiche tous les produits du catalogue avec accessible = true
+ - message "Dernieres pieces" en haut à gauche , sur l'image du produit , uniquement si la quantité de produits en stosk est 1 à 4.
+ - message "épuisé" si la quantité de produits = 0.
+ - pour chaque produit sont affichés :
+		- le nom du produit
+		- l'image correspondant à l'url de l'image du produit
+		- le prix du produit.
+		- la quantité si < 5
+		- un bouton pour afficher les détails du produit :
+ - possibilité de trier l'affichage, de tous les produits du catalogue, sur le nom du produit.
+ - possibilité de trier l'affichage, de tous les produits du catalogue, sur le prix.
+ - possibilité de trier l'affichage, de tous les produits du catalogue, sur la quantité en stock.
+ - par defaut, affichage, de tous les produits du catalogue, triés sur le nom du produit.
+ - un bouton , tout en bas de la page, pour rendre tous les produits inaccessibles en statut accessible.
+    Si ce bouton est actionné :
+      - tous les enregistements dans la sections 'inaccessibles' sont effacés.
+      - tous les produits ont le detail 'accessible' a True.
+
+page détails:
+ - affiche tous les détails d'un produit choisi dans la page index, sur base de l'id du produit choisi.
+ - un bouton de selection du produit. Si celui-ci est actionné, le produit est ajouté au panier:
+			si la quantité en stock est nulle alors rendre le bouton de selection inutilisable.
+ - un bouton de déselection du produit. Si celui-ci est actionné, le produit est retiré du panier.
+ - un bouton pour rendre accessible/inaccessible le produit:
+		Si ce bouton accessible/inaccessible est actionné en mode inaccessible:
+			- retirer du panier le produits rendu inaccessible
+			- bouton de selection est rendu inutilisable
+			- dans la base de donnée, dans une nouvelle section "inaccessibles", ajouter l'id du produit rendu inaccessible et la date et heure courante:
+					Attention : Ne pas generer un productId. Utilisé l'id du produit rendu inaccessible.
+			- changer le detail accessible du produit, rendu inaccessible, a False
+
+		Si ce bouton accessible/inaccessible est actionné en mode accessible:
+			- replacer dans le panier le produit qui a été retiré du panier
+			- bouton de selection est rendu utilisable
+			- retirer de la section "inaccessibles" de la base de donnée, l'enregistrement de l'id du produit rendu accessible
+			- changer le detail accessible du produit, rendu accessible, a True
+
+page panier:
+ - affiche la liste des produits , selectionnés dans la page détails.
+ - pour chaque produit est affiché :
+		- nom du produit : string
+		- l'image correspondant à l'url de l'image du produit
+		- le prix du produit : numerique
+		- quantité commandée : numerique
+		- un bouton '-' pour diminuer la quantité commandée
+		- un bouton '+' pour augmenter la quantité commandée:
+				tant que la quantité commandée est supérieure à la quantité en stock,
+				afficher un message d'erreur et rendre le bouton de confirmation inutilisable.
+		- un bouton 'x' pour supprimer le produit du panier
+		- un champs affichant le prix total par produit ( =  prix du produit X quantité commandée)
+ - un champs affichant le prix total pour l'ensemble des produits
+ - bouton de confirmation d'achat des produits :
+	Si ce bouton de confirmation est actionné :
+		- diminuer la quantité en stock pour chaque produit, par sa quantité commandée.
+		- ajouter un résumé de la commande à l'historique.
+		- un résumés de la commande a pour details:
+			- date et heure de la commande : Date
+			- numero de la commande : numerique auto-incrementé
+			- une ligne par produit : index du produit - nom du produit - quantité commandée - prix du produit - prix total par produit
+			- prix total pour l'ensemble des produits commandés
+		- vider le panier de tous les produits qu'il contient et ensuite afficher la page index.
+
+ - bouton annulation d'achat de tous les produits présents dans le panier.
+
+ page historique:
+	- affiche la liste des résumés de chaque commande , déjà effectuée.
+	- pour chaque résumé de commande est affiché:
+		- date et heure de la commande : Date
+		- numero de la commande : numerique
+		- prix total pour l'ensemble des produits commandés
+		- un bouton 'voir' pour afficher dans une fenetre pop-up le résumé de commande sous forme d'un tableau.
+		- un bouton 'effacer' pour annuler le résumé de commande.
+			Si ce bouton 'effacer' est actionné :
+				- demander confirmation
+				- si confirmé, alors effacer l'enregistrment de ce résumé de commande
+				- dans la base de données, rajouter les quantités commandées des produits, dont la  commande a été annulée.
+
+
+les données relatives aux produits, à l'historique et aux id des produits rendus inaccessibles,
+ sont stockés dans un fichier au format Json , nommé 'db.json'.
+

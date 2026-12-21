@@ -1,0 +1,117 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Catan",
+      "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/75/75/25/19232117/1541-2/tsp20261215172714/Jeu-de-strategie-Asmodee-Catan-Jeu-de-Base.jpg",
+      "price": 44.99,
+      "description": "Explorez, colonisez et negociez pour devenir le plus grand seigneur de Catan.",
+      "stock": 11,
+      "accessible": true
+    },
+    {
+      "id": "2",
+      "name": "Azul",
+      "image": "https://cdn.svc.asmodee.net/production-asmodeefrv2/uploads/image-converter/2026/04/PBAZU01FR_1.webp",
+      "price": 34.95,
+      "description": "Composez le plus beau decor de mosaique en choisissant vos tuiles avec tactique.",
+      "stock": 8,
+      "accessible": true
+    },
+    {
+      "id": "3",
+      "name": "Dixit",
+      "image": "https://cdn.svc.asmodee.net/production-asmodeefrv2/uploads/image-converter/2024/07/LIBDIX01FRN_FACE_150dpi_20220120.webp",
+      "price": 29.99,
+      "description": "Faites deviner vos images avec des indices poetiques dans ce jeu d'imagination.",
+      "stock": 12,
+      "accessible": true
+    },
+    {
+      "id": "4",
+      "name": "7 Wonders",
+      "image": "https://cdn.svc.asmodee.net/production-rprod/storage/games/7-wonders/sev-box-3d-1592411287XEcT9.png",
+      "price": 49.9,
+      "description": "Developpez votre civilisation antique et batissez une merveille au cours des ages.",
+      "stock": 0,
+      "accessible": true
+    },
+    {
+      "id": "5",
+      "name": "Ticket to Ride",
+      "image": "https://cf.geekdo-images.com/kdWYkW-7AqG63HhqPL6ekA__original/img/rWF8r4JXXCQQ7QhiWHhmT-rQ3Pc=/0x0/filters:format(jpeg)/pic8937637.jpg",
+      "price": 39.99,
+      "description": "Reliez les villes d'un continent en posant vos wagons sur les meilleurs itineraires.",
+      "stock": 10,
+      "accessible": true
+    },
+    {
+      "id": "6",
+      "name": "Splendor",
+      "image": "https://www.jeuxdenim.be/images/jeux/Splendor_large01.jpg",
+      "price": 37.5,
+      "description": "Devenez un riche marchand de pierres precieuses en developpant vos ressources.",
+      "stock": 9,
+      "accessible": true
+    },
+    {
+      "id": "7",
+      "name": "Pandemic",
+      "image": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQmZZNQPeIEHk9fs8YrXyxCqJBuuImlzTWFquaSKnEAHYWvuxQ_V31HIvvaPkcFI3okF4nSLx8D2quvNap4fytfyoimr1YE",
+      "price": 42,
+      "description": "Cooperez avec une equipe de specialistes pour stopper quatre maladies mondiales.",
+      "stock": 7,
+      "accessible": true
+    },
+    {
+      "id": "8",
+      "name": "Terraforming Mars",
+      "image": "https://www.espritjeu.com/upload/image/terraforming-mars--fr--p-image-61521-grande.jpg",
+      "price": 59.95,
+      "description": "Transformez Mars en une planete habitable en dirigeant une puissante corporation.",
+      "stock": 5,
+      "accessible": true
+    },
+    {
+      "id": "9",
+      "name": "UNO",
+      "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/c9/50/38/3690697/1520-1/tsp20261212100026/Jeu-d-ambiance-Mattel-Uno.jpg",
+      "price": 11.99,
+      "description": "Epuisez votre main avant les autres dans ce classique plein de surprises.",
+      "stock": 20,
+      "accessible": true
+    },
+    {
+      "id": "10",
+      "name": "Dobble",
+      "image": "https://greenkit.fr/wp-content/uploads/2026/05/1600x1600_ecoeclate.png",
+      "price": 15.95,
+      "description": "Reperez les symboles communs et soyez le plus rapide a completer les cartes.",
+      "stock": 18,
+      "accessible": true
+    }
+  ],
+  "cart": {
+    "id": 1,
+    "items": [],
+    "suspendedItems": []
+  },
+  "inaccessibles": [],
+  "history": [
+    {
+      "id": "1",
+      "confirmationKey": "fac5aa20-f1fd-4918-a32c-cfb2461c3b47",
+      "date": "2026-12-17T02:47:48.939Z",
+      "lines": [
+        {
+          "id": 4,
+          "name": "7 Wonders",
+          "quantity": 4,
+          "price": 49.9,
+          "total": 199.6
+        }
+      ],
+      "total": 199.6
+    }
+  ]
+}

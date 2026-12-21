@@ -1,0 +1,51 @@
+<section class="history-page">
+  <div class="title-row"><div><p class="eyebrow">Vos achats</p><h1>Historique</h1></div></div>
+  @if (store.historyError(); as error) {
+    <p class="history-error" role="alert">{{ error }}</p>
+  }
+  @if (store.history().length) {
+    <div class="history-list">
+      @for (order of store.history(); track order.id) {
+        <article class="history-row">
+          <div><span>Date</span><strong>{{ order.date | date:'dd/MM/yyyy HH:mm' }}</strong></div>
+          <div><span>Commande</span><strong>#{{ order.id }}</strong></div>
+          <div><span>Total</span><strong>{{ order.total | number:'1.2-2' }} €</strong></div>
+          <div class="row-actions">
+            <button (click)="selected.set(order)">Voir</button>
+            <button class="delete-button" (click)="deleteOrder(order)"
+              [disabled]="store.deletingOrderId() !== null">
+              {{ store.deletingOrderId() === order.id ? 'Effacement...' : 'Effacer' }}
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="empty">Aucune commande pour le moment.</div>
+  }
+
+  @if (selected(); as order) {
+    <div class="modal-backdrop" (click)="selected.set(null)">
+      <div class="modal" (click)="$event.stopPropagation()">
+        <button class="close" (click)="selected.set(null)">×</button>
+        <p class="eyebrow">Recapitulatif</p>
+        <h2>Commande #{{ order.id }}</h2>
+        <p class="order-date">{{ order.date | date:'dd/MM/yyyy à HH:mm' }}</p>
+        <table>
+          <thead><tr><th>Produit</th><th>Qte</th><th>Prix</th><th>Total</th></tr></thead>
+          <tbody>
+            @for (line of order.lines; track line.id) {
+              <tr>
+                <td><small>#{{ line.id }}</small><br>{{ line.name }}</td>
+                <td>{{ line.quantity }}</td>
+                <td>{{ line.price | number:'1.2-2' }} €</td>
+                <td>{{ line.total | number:'1.2-2' }} €</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        <div class="modal-total"><span>Total commande</span><strong>{{ order.total | number:'1.2-2' }} €</strong></div>
+      </div>
+    </div>
+  }
+</section>

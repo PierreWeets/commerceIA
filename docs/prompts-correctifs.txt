@@ -1,0 +1,102 @@
+Relis le fichier requetes.txt.
+les produits ont uniquement un id et plus d'index.
+
+La recherche du produit, choisi dans la page index, est faite sur l'id du produit.
+
+Modifie le fichier db.son pour adapter les données sur les produits.
+Modifie le code qui recherche et affiche les détails du produit choisi dans la page index.
+
+-----------------
+
+Le bouton confirmer l'achat ne fonctionne pas. l'Historique ne contient aucun résumé de la commande confirmée.
+
+-----------------
+
+le numero de commande ne s'incremente pas.
+Attention : vérifie, avant de sauvegarder la commande d'achat confirmée, qu'elle est enregistrée une seule fois dans l'historique.
+
+
+------------------
+
+Le bouton confirmer l'achat ne fonctionne pas : Affichage du message d'erreur :
+"La commande n’a pas pu être enregistrée. Réessayez."
+
+Recode en relisant les modifications relatives aux fonctionement du bouton confirmer l'achat.
+
+
+---------
+
+Dans la page détails:
+ - le bouton pour rendre accessible/inaccessible le produit:
+		Si ce bouton accessible/inaccessible est actionné en mode inaccessible:
+			- retirer du panier le produit rendu inaccessible
+			- le bouton de selection est rendu inutilisable
+		Si ce bouton accessible/inaccessible est actionné en mode accessible:
+			- replacer dans le panier le produit qui a été retiré du panier
+			- le bouton de selection est rendu utilisable
+
+----------------
+
+Dans la page historique: ajouter
+		- un bouton 'effacer' pour annuler le résumé de commande.
+			Si ce bouton 'effacer' est actionné :
+				- demander confirmation
+				- si confirmé, alors effacer l'enregistrment de ce résumé de commande
+
+----------------
+dans la page historique, message d'erreur : "La commande #1 n’a pas pu être effacée".
+
+-----------
+
+Dans la page détails: (modification fonctionnalité)
+ - un bouton pour rendre accessible/inaccessible le produit:
+		Si ce bouton accessible/inaccessible est actionné en mode inaccessible:
+			- retirer du panier le produits rendu inaccessible
+			- bouton de selection est rendu inutilisable
+			- dans la base de donnée, dans une nouvelle section "inaccessibles", ajouter l'id du produit rendu inaccessible et la date et heure courante
+			- changer le detail accessible du produit, rendu inaccessible, a False
+
+		Si ce bouton accessible/inaccessible est actionné en mode accessible:
+			- replacer dans le panier le produit qui a été retiré du panier
+			- bouton de selection est rendu utilisable
+			- retirer de la section "inaccessibles" de la base de donnée, l'enregistrement de l'id du produit rendu accessible
+			- changer le detail accessible du produit, rendu accessible, a True
+
+page index : (nouvelle fonctionnalité)
+ - un bouton , tout en bas de la page, pour rendre tous les produits inaccessibles en statut accessible.
+    Si ce bouton est actionné :
+      - tous les enregistements dans la sections 'inaccessibles' sont effacés.
+      - tous les produits ont le detail 'accessible' a True.
+----------------------------
+
+page historique:(modification fonctionnalité)
+		- un bouton 'effacer' pour annuler le résumé de commande.
+			Si ce bouton 'effacer' est actionné :
+				- demander confirmation
+				- si confirmé, alors effacer l'enregistrment de ce résumé de commande
+				- dans la base de données, rajouter les quantités commandées des produits, dont la  commande a été annulée.
+
+page panier: (modification fonctionnalité)
+		- un bouton '+' pour augmenter la quantité commandée:
+				tant que la quantité commandée est supérieure à la quantité en stock,
+				afficher un message d'erreur et rendre le bouton de confirmation inutilisable.
+
+--------------
+
+page détails:(modification fonctionnalité)
+ - un bouton de selection du produit. Si celui-ci est actionné, le produit est ajouté au panier:
+		si la quantité en stock est nulle alors rendre le bouton de selection inutilisable.
+
+--------------
+- un header (modification fonctionnalité)
+ 		- avec un titre 'la Caverne aux Jeux' et un logo representant une caverne pleine de jeux.
+
+--------------
+page index :(modification fonctionnalité: )
+ - message "Dernieres pieces" en haut à gauche , sur l'image du produit , uniquement si la quantité de produits en stosk est 1 à 4.
+ - message "épuisé" en haut à gauche , sur l'image du produit , si la quantité de produits = 0.
+
+--------------------
+page index :(modification fonctionnalité)
+  - pour chaque produit sont affichés :
+		- la quantité si < 5

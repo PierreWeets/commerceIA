@@ -1,0 +1,44 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" routerLink="/index">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M6 58C7 27 16 7 32 4c16 3 25 23 26 54H6Z" fill="#805132" />
+        <path d="M13 58c1-24 8-39 19-43 11 4 18 19 19 43H13Z" fill="#101828" />
+        <path d="M15 37 19 28l4 4 4-9 5 10v8H15Zm21-7 4-8 4 6 3-3 3 10v5H36Z" fill="#d48b36" />
+        <rect x="16" y="41" width="17" height="12" rx="2" fill="#d48b36" />
+        <path d="M16 45h17M24.5 41v12" stroke="#17243c" stroke-width="1.5" />
+        <rect x="35" y="39" width="14" height="14" rx="2" fill="#61a99a" />
+        <path d="M35 43h14M42 39v14" stroke="#17243c" stroke-width="1.5" />
+        <rect x="27" y="30" width="10" height="10" rx="2" fill="#c64f3f" />
+        <circle cx="30" cy="33" r="1" fill="#fff" />
+        <circle cx="34" cy="37" r="1" fill="#fff" />
+      </svg>
+      <span>{{ title() }}</span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a routerLink="/index" routerLinkActive="active">Index</a>
+      <a routerLink="/details/1" routerLinkActive="active">Details</a>
+      <a routerLink="/cart" routerLinkActive="active">Panier <span class="count">{{ store.cart().length }}</span></a>
+      <a routerLink="/history" routerLinkActive="active">Historique</a>
+    </nav>
+  </div>
+</header>
+<main class="site-main">
+  <router-outlet />
+</main>
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong>La Caverne aux Jeux</strong>
+      <p>12 rue des Joueurs, 75011 Paris</p>
+    </div>
+    <div>
+      <strong>Nous contacter</strong>
+      <p>06 12 34 56 78 · bonjour@caverne-jeux.fr</p>
+    </div>
+    <div>
+      <strong>Horaires</strong>
+      <p>Mardi au samedi · 10h–19h</p>
+    </div>
+  </div>
+</footer>
